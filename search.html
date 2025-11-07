@@ -1,0 +1,41 @@
+import React, { useState } from "react";
+
+function SearchBar() {
+  const [query, setQuery] = useState("");
+  const items = ["Apple", "Banana", "Orange", "Grapes", "Watermelon"];
+
+  const filteredItems = items.filter((item) =>
+    item.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div style={{ maxWidth: "400px", margin: "20px auto", textAlign: "center" }}>
+      <input
+        type="text"
+        placeholder="Search fruits..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        style={{
+          padding: "10px",
+          width: "100%",
+          borderRadius: "5px",
+          border: "1px solid #ccc",
+          marginBottom: "10px",
+        }}
+      />
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        {filteredItems.length > 0 ? (
+          filteredItems.map((item, index) => (
+            <li key={index} style={{ padding: "5px 0", borderBottom: "1px solid #eee" }}>
+              {item}
+            </li>
+          ))
+        ) : (
+          <li style={{ color: "#888" }}>No results found</li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+export default SearchBar;

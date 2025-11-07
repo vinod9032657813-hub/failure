@@ -1,0 +1,30 @@
+
+const express = require('express');
+const cors = require('cors');
+const app = express();
+const cookieparser = require('cookie-parser');
+const PORT = 40;
+ const path= require('path');
+
+ app.use(cookieparser());
+ app.use(express.urlencoded({extended:true}));
+ app.get('/',function(req,res){
+res.sendFile(path.join (__dirname,'main5.html'))});
+
+app.get('/sss',function(req,res){
+const{name,quantity,email}=req.query;
+res.send(`
+<html>
+<body>
+<h2> succussesed</h2>
+<h1> <strong>Name:</strong> ${name}   </h1>
+<h1> <strong>quantity:</strong> ${quantity}</h1>
+<h1> <strong>email:</strong> ${email}</h1>
+</body>
+</html>
+`)
+     });
+  
+  
+app.listen(PORT);
+console.log('the server is running at"http://localhost${PORT}"');

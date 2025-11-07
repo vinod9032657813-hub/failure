@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- saved from url=(0125)https://www.jockey.in/web-pixels@73b305c4w82c1918fpb7086179m603a4010/custom/web-pixel-111477035@1/sandbox/modern/pages/groove -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Groove Collection For Gen Z Clothing &amp; Fashion Style | Jockey India</title>
+    <script src="./s73b305c4w82c1918fpb7086179m603a4010m.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+// Step 1. Initialize the JavaScript pixel SDK (make sure to exclude HTML)
+
+
+// Step 2. Subscribe to customer events with analytics.subscribe(), and add tracking
+//  analytics.subscribe("all_standard_events", event => {
+//    console.log("Event data ", event?.data);
+//  });
+
+const defaultEndpoint='https://s-app.wizzy.ai/api/events/track'; ///Production
+const defaultEventType='conversion';
+const defaultEventName='Product Purchased';
+const defaultLocalStorageKey='wizzy_store';
+const STORE_ID = "359bc77004f811ee9f000a0c8095feae";
+
+analytics.subscribe('checkout_completed', async (event) => {
+
+    let orderId = event.data.checkout.order.id;
+
+    let wizzyStore = null;
+    try {
+      wizzyStore = await browser.localStorage.getItem(defaultLocalStorageKey);
+      wizzyStore = JSON.parse(wizzyStore);
+    }catch (e){
+
+    }
+
+    let endpoint = defaultEndpoint;
+    let eventType = defaultEventType;
+    let eventName = defaultEventName;
+    let storeId = STORE_ID;
+
+    let payload = {
+        type: eventType,
+        data: {
+            "name": eventName,
+            "items": [{"itemId": orderId}]
+        }
+    };
+
+    let fetchOptions = {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        keepalive: true
+    };
+
+    if(typeof wizzyStore == 'object' && wizzyStore != null){
+
+        if (wizzyStore.hasOwnProperty('USER_ID'))
+            fetchOptions.headers['x-wizzy-userId'] = wizzyStore.USER_ID;
+
+        if (wizzyStore.hasOwnProperty('STORE_ID'))
+            fetchOptions.headers['x-store-id'] = wizzyStore.STORE_ID;
+
+    }
+
+    if(!fetchOptions.headers.hasOwnProperty('x-store-id') && storeId && storeId.length ){
+        fetchOptions.headers['x-store-id'] = storeId;
+    }
+
+    if(fetchOptions.headers.hasOwnProperty('x-store-id')) {
+      fetch(endpoint, fetchOptions);
+    }
+  
+});
+});})(self.webPixelsManager.createShopifyExtend('111477035', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>
