@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- saved from url=(0126)https://www.jockey.in/web-pixels@73b305c4w82c1918fpb7086179m603a4010/custom/web-pixel-107217195@20/sandbox/modern/pages/groove -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Groove Collection For Gen Z Clothing &amp; Fashion Style | Jockey India</title>
+    <script src="./s73b305c4w82c1918fpb7086179m603a4010m.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+// Step 1. Initialize the JavaScript pixel SDK (make sure to exclude HTML)
+
+
+// Step 2. Subscribe to customer events with analytics.subscribe(), and add tracking
+//  analytics.subscribe("all_standard_events", event => {
+//    console.log("Event data ", event?.data);
+//  });
+
+analytics.subscribe('checkout_completed', (event) => {
+  // Main GTAG Container
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-584LZF');
+  // End Main GTAG Container
+
+  window.dataLayer = window.dataLayer || [];
+
+  const checkout = event.data.checkout;
+  console.log("Checkout Object", checkout)
+
+  function getCookieValue(cookieName) {
+    let cookiesArray = document.cookie.split(";");
+    for (let i = 0; i < cookiesArray.length; i++) {
+        let cookie = cookiesArray[i].trim();
+        if (cookie.indexOf(cookieName + "=") === 0) {
+            return cookie.substring(cookieName.length + 1);
+        }
+    }
+    return null;
+  }
+
+  // eec.purchase event for GTM
+  dataLayer.push({
+    'event': "eec.purchase",
+    'ecommerce': {
+      'purchase': {
+        'actionField': {
+          'id': checkout.order.id,
+          'affiliation': 'Online Store',
+          'revenue': checkout.totalPrice.amount, // Total transaction value (incl. tax and shipping)
+          'tax': checkout.totalTax.amount,
+          'shipping': checkout.shippingLine.price.amount,
+          'coupon': ''
+        },
+        'content_ids': checkout.lineItems.map(item => item.variant.product.id),
+        'num_items':checkout.lineItems.reduce((total, item) => total + item.quantity, 0),
+        'products': checkout.lineItems.map(item => ({
+          'name': item.title,     // Name or ID is required.
+          'id': item.variant.id,
+          'price': item.variant.price.amount,
+          'brand': item.variant.product.vendor,
+          'category': item.variant.product.type,
+          'variant': item.variant.title,
+          'quantity': item.quantity,
+          'coupon': ''
+        }))
+      }
+    },
+    'utm_source': getCookieValue('utm_source')
+  });
+  // End eec.purchase event for GTM
+
+  // Product Purchase event for GTM
+  dataLayer.push({
+    'event': "Product Purchase",
+    'email': checkout.email,
+    'totalamount': checkout.totalPrice.amount,
+    'txid': checkout.order.id,
+    'items': checkout.lineItems.map(item => ({
+      "price": item.variant.price.amount,
+      "currency": item.variant.price.currencyCode,
+      "prid": item.variant.id,
+      "prqt": item.quantity,
+      "bpnprodimage": item.variant.image.src,
+      "name": item.title,
+      "skucode": item.variant.sku,
+      "variant": item.variant.title,
+      "purl": item.variant.product.url,
+      "brand": item.variant.product.vendor,
+      "productimage": item.variant.image.src
+    }))
+  });
+  // End Product Purchase event for GTM
+
+  // transaction_details event for GTM
+  dataLayer.push({
+    "event": "transaction_details",
+    "transactionId": checkout.order.id,
+    "utmsource": "",
+    "utmmedium": "",
+    "utmcampaign": "",
+    "dimension2": ""
+  });
+  // End transaction_details event for GTM
+
+  // Dynamic Remarketing
+  const id = checkout.lineItems.map(item => ([
+    `shopify_IN_${item.variant.id}_${item.variant.product.id}`
+  ]));
+
+  dataLayer.push({
+    'event': 'remarketingPageView',
+    'ecomm_prodid': id,
+    'ecomm_pagetype': 'purchase',
+    'ecomm_totalvalue': checkout.subtotalPrice.amount
+  });
+  // End Dynamic Remarketing
+
+  // Conversion Page View
+  dataLayer.push({
+    'event': 'thankyou_ads_conversion',
+    'currency': checkout.currencyCode,
+    'items': checkout.lineItems.map(item => ({
+      'id': item.variant.id,
+      'google_business_vertical': 'retail'
+    }))
+  });
+  // End Conversion Page View
+
+  // Bing Custom Script
+  // uetq = uetq || [];
+  // uetq.push('event','',
+  // {
+  // 'revenue_value': checkout.totalPrice.amount,
+  // 'currency' : checkout.currencyCode
+  // });
+  // End Bing Custom Script
+
+  console.log("dataLayer", dataLayer)
+  localStorage.removeItem('cartShouldOpen');
+})
+
+//--------------- PAYMENT INFO --------------------------------//
+analytics.subscribe('payment_info_submitted', (event) => {
+
+  // <!-- Google Tag Manager -->
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-584LZF');
+// <!-- End Google Tag Manager -->
+
+    window.dataLayer = window.dataLayer || [];
+  
+  // Example for accessing event data
+  const checkout = event.data.checkout;
+  const checkoutTotalPrice = checkout.totalPrice?.amount || null;
+
+  const payload = {
+    event: "add_payment_info",
+    currency: checkout.currencyCode,
+    value: checkoutTotalPrice,
+  };
+
+  window.dataLayer.push(payload);
+  console.log(payload,'PaymentInfo web pixels');
+  console.log('heyyy testing for paymentInfo event info');
+  console.log("dataLayer", JSON.stringify(dataLayer));
+  
+});
+
+//-------------------- INITIATE CHECKOUT-----------------------//
+analytics.subscribe('checkout_started', (event) => {
+
+  // <!-- Google Tag Manager -->
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-584LZF');
+// <!-- End Google Tag Manager -->
+
+    window.dataLayer = window.dataLayer || [];
+  
+  // Example for accessing event data
+  const checkout = event.data.checkout;
+  const checkoutTotalPrice = checkout.totalPrice?.amount || null;
+
+  const payload = {
+    event: "begin_checkout",
+    currency: checkout.currencyCode,
+    value: checkoutTotalPrice,
+    ecommerce: {
+      purchase: {
+        content_ids: checkout.lineItems.map(item => Number(item.variant.product.id)),
+        num_items:checkout.lineItems.reduce((total, item) => total + item.quantity, 0),
+      },
+    }
+  };
+
+  window.dataLayer.push(payload);
+  console.log(payload,'Initiate checkout web pixels');
+  console.log('heyyy testing for Initiatecheckout event info');
+  console.log("dataLayer", JSON.stringify(dataLayer));
+  
+});
+});})(self.webPixelsManager.createShopifyExtend('107217195', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

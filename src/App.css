@@ -1,0 +1,132 @@
+.verresh{
+  color: black;
+}
+
+ *{
+  margin:0px;
+  padding: 0px;
+  font-family: 'Courier New', Courier, monospace;
+  box-sizing: border-box;
+  color: rgb(8, 2, 2);
+ }
+ .vinod{
+  border: 5px solid black;
+ }
+ .vinod1{
+  display: flex;
+  border: solid 5px black;
+  margin-top: 5px;
+  padding-bottom: -70px;
+  
+  
+ }
+ .chandra{
+  font-size: 20px;
+  color:rgb(36, 36, 126) ;
+  padding: 20px;
+ }
+ .sai ul li{
+  display: inline-flex;
+  list-style: none;
+  padding-top: 20px;
+ }
+ .sai ul li{
+  padding: 10px;
+
+  font-size: 30px;
+
+
+ }
+ .sai{
+  margin-left: 100px;
+  margin-top: 10px;
+ }
+ .patel{
+  height: 10px ;
+  margin-left: 50px;
+  font-size: 40px;
+  margin-right: 70px;
+  width: 50px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+ }
+.raghu ul li {
+  display:inline-flex ;
+  list-style: none;
+  padding: 10px;
+  margin-left: 60px;
+  font-size: 20px;
+
+}
+.raghu{
+  margin-left: 40px;
+  margin-top: 10px;
+  font-size: 50px;
+  padding-bottom: 30px;
+}
+
+
+.bannertext{
+  gap: 20px;
+}
+
+.tourism{
+  display: flex;
+}
+.tourism img{
+  width: 400px;
+  height: 400px;
+  border: 5px rgb(181, 116, 127) solid ;
+  gap: 20px;
+}
+.tourism{
+  
+  margin: 10px;
+  width: 1550px;
+}
+.some{
+  
+  display: flex;
+}
+.dd{
+  border: 5px pink solid;
+  margin-left: 80px;
+}
+.ff{
+  border: 5px pink solid;
+  margin-left: 90px;
+}
+
+.gg{
+  border: 5px pink solid;
+  margin-left: 120px;
+}
+
+.hh{
+  border: 5px pink solid;
+  margin-left: 70px;
+}
+
+.vinod4 img{
+  width: 1550px;
+  height: 600px;
+}
+.color{
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 300px;
+  
+}
+.ds img{
+  width: 1550px;
+}
+.waste{
+  height: 500px;
+}
+.www{
+  font-size: 200px;
+  width:1550px;
+}
+.rp{
+  width: 70px;
+  height: 500px;
+}

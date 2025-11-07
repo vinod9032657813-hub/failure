@@ -1,0 +1,7 @@
+
+export const rrr={
+    title:"mens wear",
+    image1:"image1.jpg",
+    image2:"image3.jpg.webp",
+    image3:"image4.jpg",
+}

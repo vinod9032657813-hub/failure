@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    .cart-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      padding: 0.75rem;
+      text-align: left;
+    }
+    table th {
+      background: #eee;
+    }
+    table td img {
+      width: 50px;
+      height: auto;
+    }
+    .quantity-input {
+      width: 50px;
+      padding: 0.25rem;
+      text-align: center;
+    }
+    .total {
+      text-align: right;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    .checkout-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      float: right;
+    }
+    .checkout-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🛒 Your Cart
+  </header>
+
+  <div class="cart-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <tr>
+          <td>
+            <img src="https://via.placeholder.com/50" alt="Product 1"> Product 1
+          </td>
+          <td class="price" data-price="10">₹10</td>
+          <td><input type="number" value="1" min="1" class="quantity-input"></td>
+          <td class="subtotal">₹10</td>
+        </tr>
+        <tr>
+          <td>
+            <img src="https://via.placeholder.com/50" alt="Product 2"> Product 2
+          </td>
+          <td class="price" data-price="15">₹15</td>
+          <td><input type="number" value="2" min="1" class="quantity-input"></td>
+          <td class="subtotal">₹30</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total" id="total-price">
+      Total: ₹40
+    </div>
+
+    <button class="checkout-btn">Checkout</button>
+  </div>
+
+  <script>
+    function updateCart() {
+      let total = 0;
+      document.querySelectorAll("#cart-items tr").forEach(row => {
+        const price = parseFloat(row.querySelector(".price").dataset.price);
+        const qty = parseInt(row.querySelector(".quantity-input").value);
+        const subtotal = price * qty;
+        row.querySelector(".subtotal").textContent = `₹${subtotal}`;
+        total += subtotal;
+      });
+      document.getElementById("total-price").textContent = `Total: ₹${total}`;
+    }
+
+    document.querySelectorAll(".quantity-input").forEach(input => {
+      input.addEventListener("change", updateCart);
+    });
+  </script>
+</body>
+</html>
+	

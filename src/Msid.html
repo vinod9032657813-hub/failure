@@ -1,0 +1,58 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        img {
+      width: 100%;
+      height: 550px;
+      border-radius: 8px;
+    }
+
+    </style>
+  <title>Submit Name & Email</title>
+</head>
+<body>
+  <h2>Submit Your Details</h2>
+  <h1> place your Order</h1>
+         <img src="image7.jpg" alt="Product Image">
+  <form id="userForm">
+    <input type="text" name="name" placeholder="Enter your name" required><br><br>
+    <input type="email" name="email" placeholder="Enter your email" required><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="responseMsg"></p>
+
+  <script>
+    const form = document.getElementById("userForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: form.name.value,
+        email: form.email.value
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await res.json();
+        document.getElementById("responseMsg").innerText = data.message;
+      } catch (err) {
+        document.getElementById("responseMsg").innerText = "Error submitting data!";
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

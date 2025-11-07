@@ -1,0 +1,12 @@
+<div className='some'>
+  <h1 className='dd'> black dresses<br></br>
+     at rs.500</h1>
+     <h1 className='ff'> blue dresses <br></br>
+    at rs.600</h1>
+    <h1 className='gg'> pink dresses<br></br>
+    at rs.400
+    </h1>
+        <h1 className='hh'> pure black dresses<br></br>
+    at rs.400
+    </h1>
+</div>

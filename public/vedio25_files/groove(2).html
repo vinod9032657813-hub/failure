@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- saved from url=(0125)https://www.jockey.in/web-pixels@73b305c4w82c1918fpb7086179m603a4010/custom/web-pixel-153092395@1/sandbox/modern/pages/groove -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Groove Collection For Gen Z Clothing &amp; Fashion Style | Jockey India</title>
+    <script src="./s73b305c4w82c1918fpb7086179m603a4010m.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+// Step 1. Initialize the JavaScript pixel SDK (make sure to exclude HTML)
+
+
+// Step 2. Subscribe to customer events with analytics.subscribe(), and add tracking
+//  analytics.subscribe("all_standard_events", event => {
+//    console.log("Event data ", event?.data);
+//  });
+
+analytics.subscribe("checkout_completed", event => {
+ var orderDetails = {
+      "order_id": event?.data?.checkout?.order?.id,
+      "token": event?.data?.checkout?.token
+  }; 
+  window.ReactNativeWebView.postMessage(JSON.stringify(orderDetails));
+  
+});
+
+});})(self.webPixelsManager.createShopifyExtend('153092395', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>
